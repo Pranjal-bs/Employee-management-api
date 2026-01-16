@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+</head>
+<body>
+    <h2>Employees</h2>
+
+    <a href="{% url 'employee-create' %}">Add Employee</a>
+
+    <ul>
+        {% for emp in employees %}
+            <li>
+                {{ emp.name }} | {{ emp.email }} | {{ emp.department }} | {{ emp.role }}
+            </li>
+        {% empty %}
+            <li>No employees found</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

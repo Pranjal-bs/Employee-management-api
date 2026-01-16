@@ -16,10 +16,6 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from django.http import HttpResponse
-from taskflow.views import MyTokenObtainPairView
-from rest_framework_simplejwt.views import TokenRefreshView
-
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
@@ -27,9 +23,10 @@ from rest_framework_simplejwt.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('taskflow.urls')),  # All API routes   
+    path('api/', include('taskflow.urls')),
+    path('api/', include('employees.urls')),
+
+    # ✅ JWT AUTH
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
-
-
